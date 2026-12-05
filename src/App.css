@@ -484,6 +484,7 @@ select.field {
   align-items: center;
   gap: 0.25rem;
   padding: 0.20rem 0.05rem;
+  border: 2px solid var(--bg-elevated);
 }
 
 .btn--flower span {
