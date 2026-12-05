@@ -31,7 +31,18 @@ Unit tests (interval/report logic in `src/lib/`, files in `tests/`):
 yarn test:run
 ```
 
-## Release artifacts (Windows x64)
+## GitHub Releases (Windows + macOS)
+
+CI: [`.github/workflows/release.yml`](./.github/workflows/release.yml). After pushing a tag whose version matches `tauri.conf.json` (e.g. `v0.1.0` when `version` is `0.1.0`):
+
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Or run **Actions → Release → Run workflow**. Binaries appear under [GitHub Releases](https://github.com/OWNER/REPO/releases) (replace `OWNER/REPO` with your remote).
+
+## Release artifacts (Windows x64, local build)
 
 After `yarn tauri build`:
 

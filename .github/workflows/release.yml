@@ -1,0 +1,71 @@
+# Build Cereus for Windows and macOS, upload to a GitHub Release.
+# Push tag v0.1.0 (version must match tauri.conf.json / package.json), or run manually.
+# Unsigned macOS builds; users may need Right-click → Open the first time.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  publish-tauri:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target aarch64-apple-darwin
+          - platform: macos-latest
+            args: --target x86_64-apple-darwin
+          - platform: windows-latest
+            args: ""
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: yarn
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: ./src-tauri -> target
+
+      - name: Install frontend dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Unit tests
+        run: yarn test:run
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: Cereus v__VERSION__
+          releaseBody: |
+            Desktop builds for Windows x64 and macOS (Apple Silicon and Intel).
+
+            | Platform | Typical artifact |
+            |----------|------------------|
+            | Windows | NSIS setup, MSI, or portable `cereus.exe` |
+            | macOS | `.dmg` and/or `.app` bundle |
+
+            macOS builds are not code-signed; open via **Right-click → Open** if Gatekeeper blocks the app.
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}

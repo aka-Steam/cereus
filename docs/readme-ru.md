@@ -31,7 +31,18 @@ yarn build
 yarn test:run
 ```
 
-## Артефакты релиза (Windows x64)
+## Релизы на GitHub (Windows + macOS)
+
+CI: [`.github/workflows/release.yml`](../.github/workflows/release.yml). Тег должен совпадать с `version` в `tauri.conf.json` / `package.json`:
+
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Или вручную: **Actions → Release → Run workflow**. Сборки macOS без подписи; при блокировке Gatekeeper — **ПКМ → Открыть**.
+
+## Артефакты релиза (Windows x64, локальная сборка)
 
 После `yarn tauri build`:
 
