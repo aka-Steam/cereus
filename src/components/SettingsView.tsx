@@ -107,6 +107,7 @@ export function SettingsView({ onBack }: SettingsViewProps) {
         <label>
           Default project (log form)
           <select
+            className="field"
             value={settings.defaultProjectId ?? ""}
             onChange={(e) =>
               void withRefresh(async () => {
@@ -135,6 +136,7 @@ export function SettingsView({ onBack }: SettingsViewProps) {
         <label>
           Default category (when project selected)
           <select
+            className="field"
             value={settings.defaultCategoryId ?? ""}
             disabled={!settings.defaultProjectId}
             onChange={(e) =>
@@ -159,6 +161,7 @@ export function SettingsView({ onBack }: SettingsViewProps) {
           {categories.map((c) => (
             <li key={c.id} className="settings__list-item">
               <input
+                className="field"
                 key={c.name}
                 defaultValue={c.name}
                 onBlur={(e) => {
@@ -207,6 +210,8 @@ export function SettingsView({ onBack }: SettingsViewProps) {
           }}
         >
           <input
+            className="field"
+            type="text"
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.currentTarget.value)}
             placeholder="New category name"
@@ -225,6 +230,8 @@ export function SettingsView({ onBack }: SettingsViewProps) {
               {editingProjectId === p.id ? (
                 <>
                   <input
+                    className="field"
+                    type="text"
                     value={editProjectName}
                     onChange={(e) => setEditProjectName(e.currentTarget.value)}
                   />
@@ -331,6 +338,8 @@ export function SettingsView({ onBack }: SettingsViewProps) {
           }}
         >
           <input
+            className="field"
+            type="text"
             value={newProjectName}
             onChange={(e) => setNewProjectName(e.currentTarget.value)}
             placeholder="New project name"

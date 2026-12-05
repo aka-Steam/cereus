@@ -207,6 +207,22 @@ textarea {
   padding: 0.2rem 0.45rem;
 }
 
+.field {
+  background: #060b08;
+  border: 1px solid var(--border-dim);
+  padding: 0.3rem 0.4rem;
+  color: var(--text);
+}
+
+.field::placeholder {
+  color: var(--text-dim);
+  opacity: 0.9;
+}
+
+select.field {
+  min-width: 10rem;
+}
+
 .btn--icon {
   font-size: 1.3rem;
   line-height: 1;
@@ -493,12 +509,7 @@ textarea {
   color: var(--text-dim);
 }
 
-.settings__section select,
-.settings__section input[type="text"],
-.settings__list input {
-  background: #060b08;
-  border: 1px solid var(--border-dim);
-  padding: 0.3rem 0.4rem;
+.settings__section .field {
   max-width: 24rem;
 }
 
