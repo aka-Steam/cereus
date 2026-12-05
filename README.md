@@ -25,6 +25,12 @@ yarn dev
 yarn build
 ```
 
+Unit tests (interval/report logic in `src/lib/`, files in `tests/`):
+
+```powershell
+yarn test:run
+```
+
 ## Release artifacts (Windows x64)
 
 After `yarn tauri build`:
