@@ -5,6 +5,7 @@ import {
   countRangesUsingProject,
 } from "../data/repository";
 import { useAppData } from "../context/AppDataContext";
+import { Checkbox } from "./Checkbox";
 
 function CategoryCheckboxes({
   categories,
@@ -18,20 +19,18 @@ function CategoryCheckboxes({
   return (
     <div className="settings__checkboxes">
       {categories.map((c) => (
-        <label key={c.id}>
-          <input
-            type="checkbox"
-            checked={selected.includes(c.id)}
-            onChange={(e) => {
-              onChange(
-                e.currentTarget.checked
-                  ? [...selected, c.id]
-                  : selected.filter((id) => id !== c.id),
-              );
-            }}
-          />
-          {c.name}
-        </label>
+        <Checkbox
+          key={c.id}
+          label={c.name}
+          checked={selected.includes(c.id)}
+          onChange={(checked) => {
+            onChange(
+              checked
+                ? [...selected, c.id]
+                : selected.filter((id) => id !== c.id),
+            );
+          }}
+        />
       ))}
     </div>
   );

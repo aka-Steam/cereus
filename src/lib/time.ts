@@ -1,3 +1,5 @@
+import { DISPLAY_LOCALE } from "../constants";
+
 export function localDayKey(date: Date = new Date()): string {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -61,7 +63,7 @@ export function rangeTouchesDay(
 
 export function formatTimeLocal(isoUtc: string): string {
   const d = new Date(isoUtc);
-  return d.toLocaleTimeString(undefined, {
+  return d.toLocaleTimeString(DISPLAY_LOCALE, {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
@@ -86,7 +88,7 @@ export function formatDurationLong(seconds: number): string {
 export function formatSelectedDateHeader(dayKey: string): string {
   const { y, m, d } = parseDayKey(dayKey);
   const date = new Date(y, m - 1, d);
-  return date.toLocaleDateString(undefined, {
+  return date.toLocaleDateString(DISPLAY_LOCALE, {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -99,7 +101,7 @@ export function formatDayChip(dayKey: string): { day: string; weekday: string } 
   return {
     day: String(d),
     weekday: date
-      .toLocaleDateString(undefined, { weekday: "short" })
+      .toLocaleDateString(DISPLAY_LOCALE, { weekday: "short" })
       .toUpperCase(),
   };
 }
