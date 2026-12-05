@@ -3,12 +3,15 @@ import "./App.css";
 import { LeftPanel } from "./components/LeftPanel";
 import { LogbookView } from "./components/LogbookView";
 import { SettingsView } from "./components/SettingsView";
+import { SplashScreen } from "./components/SplashScreen";
 import { AppDataProvider, useAppData } from "./context/AppDataContext";
+import { useSplashGate } from "./hooks/useSplashGate";
 import { localDayKey } from "./lib/time";
 import type { ViewId } from "./types";
 
 function AppShell() {
   const { loading, error } = useAppData();
+  const { showSplash, progress } = useSplashGate(loading);
   const [view, setView] = useState<ViewId>("logbook");
   const [selectedDayKey, setSelectedDayKey] = useState(() => localDayKey());
   const [anchorDayKey, setAnchorDayKey] = useState(() => localDayKey());
@@ -19,11 +22,9 @@ function AppShell() {
     setAnchorDayKey(today);
   }
 
-  if (loading) {
-    return <div className="app app--loading">Loading…</div>;
-  }
-
-  return (
+  return showSplash ? (
+    <SplashScreen progress={progress} />
+  ) : (
     <div className="app">
       <LeftPanel
         view={view}
