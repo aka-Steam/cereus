@@ -12,6 +12,8 @@
   --danger: #ff6b6b;
   --font-ui: "VT323", "Courier New", monospace;
   --font-title: "Press Start 2P", "VT323", monospace;
+  --focus-color: var(--accent);
+  --focus-border: var(--accent-dim);
 }
 
 *,
@@ -72,6 +74,84 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+  border-radius: 0;
+}
+
+button,
+input,
+select,
+textarea,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Replace default browser focus rings (rounded / light outlines). */
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+a:focus {
+  outline: none;
+}
+
+.field,
+.entry-form__description,
+.entry-form__row input,
+.entry-form__row select,
+.modal input,
+.modal select,
+.modal textarea {
+  border-radius: 0;
+}
+
+.field:focus-visible,
+.entry-form__description:focus-visible,
+.entry-form__row input:focus-visible,
+.entry-form__row select:focus-visible,
+.modal input:focus-visible,
+.modal select:focus-visible,
+.modal textarea:focus-visible {
+  outline: none;
+  border-color: var(--focus-color);
+  box-shadow: 0 0 0 1px var(--focus-border);
+}
+
+.btn:focus-visible,
+.date-square--button:focus-visible,
+.range-row:focus-visible,
+.day-chain__item:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 1px;
+}
+
+.btn:focus-visible {
+  border-color: var(--focus-border);
+}
+
+.range-row:focus-visible {
+  border-color: var(--focus-border);
+}
+
+.day-chain__item:focus-visible {
+  border-color: var(--focus-border);
+  background: #0f1f16;
+}
+
+.date-square--button:focus-visible {
+  border-color: var(--focus-color);
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px #000,
+    0 0 0 1px var(--focus-border);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  box-shadow: 0 0 0 1000px #060b08 inset;
+  transition: background-color 99999s ease-out 0s;
 }
 
 .app {
@@ -370,8 +450,9 @@ select.field {
 }
 
 .checkbox__input:focus-visible + .checkbox__box {
-  outline: 1px solid var(--accent);
+  outline: 2px solid var(--focus-color);
   outline-offset: 1px;
+  border-color: var(--focus-border);
 }
 
 .checkbox__input:disabled + .checkbox__box {
