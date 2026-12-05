@@ -36,6 +36,7 @@ function AppShell() {
         onOpenSettings={() =>
           setView((v) => (v === "settings" ? "logbook" : "settings"))
         }
+        onOpenLogbook={() => setView("logbook")}
         onReportsStub={() =>
           window.alert("Weekly and monthly reports are planned for a future release.")
         }
@@ -49,9 +50,7 @@ function AppShell() {
         )}
         <div className="app__view">
           {view === "logbook" && <LogbookView selectedDayKey={selectedDayKey} />}
-          {view === "settings" && (
-            <SettingsView onBack={() => setView("logbook")} />
-          )}
+          {view === "settings" && <SettingsView />}
         </div>
       </main>
     </div>

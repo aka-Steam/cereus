@@ -36,11 +36,7 @@ function CategoryCheckboxes({
   );
 }
 
-type SettingsViewProps = {
-  onBack: () => void;
-};
-
-export function SettingsView({ onBack }: SettingsViewProps) {
+export function SettingsView() {
   const {
     categories,
     projects,
@@ -89,9 +85,6 @@ export function SettingsView({ onBack }: SettingsViewProps) {
     <div className="settings">
       <header className="settings__header">
         <div className="settings__inner">
-          <button type="button" className="btn btn--ghost btn--small" onClick={onBack}>
-            ← Logbook
-          </button>
           <h1>Settings</h1>
           <p className="muted">Projects, categories, and defaults.</p>
         </div>

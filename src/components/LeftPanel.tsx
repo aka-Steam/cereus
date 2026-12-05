@@ -18,6 +18,7 @@ type Props = {
   onAnchorChange: (dayKey: string) => void;
   onReturnToToday: () => void;
   onOpenSettings: () => void;
+  onOpenLogbook: () => void;
   onReportsStub: () => void;
 };
 
@@ -29,6 +30,7 @@ export function LeftPanel({
   onAnchorChange,
   onReturnToToday,
   onOpenSettings,
+  onOpenLogbook,
   onReportsStub,
 }: Props) {
   const today = localDayKey();
@@ -52,11 +54,24 @@ export function LeftPanel({
 
   return (
     <aside className="left-panel">
-      <div className="brand">CEREUS</div>
-      <header className="date-square">
-        <span className="date-square__day">{day}</span>
-        <span className="date-square__weekday">{weekday}</span>
-      </header>
+      {/* <div className="brand">CEREUS</div> */}
+      {view === "settings" ? (
+        <button
+          type="button"
+          className="date-square date-square--button"
+          onClick={onOpenLogbook}
+          title="Back to logbook"
+          aria-label="Back to logbook"
+        >
+          <span className="date-square__day">{day}</span>
+          <span className="date-square__weekday">{weekday}</span>
+        </button>
+      ) : (
+        <header className="date-square">
+          <span className="date-square__day">{day}</span>
+          <span className="date-square__weekday">{weekday}</span>
+        </header>
+      )}
 
       {view === "logbook" && (
         <>
@@ -115,7 +130,7 @@ export function LeftPanel({
           onClick={onReportsStub}
           title="Reports (coming soon)"
         >
-          <img src="/flower.png" alt="" width={48} height={48} />
+          <img src="/flower.png" alt="" width={52} height={52} />
         </button>
       </div>
     </aside>
