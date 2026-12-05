@@ -39,19 +39,19 @@ export function RangeRow({
       onClick={() => onEdit(range)}
     >
       <div className="range-row__time">
-        <span>
+        <span className="range-row__interval">
           {formatTimeLocal(range.startedAt)} – {formatTimeLocal(range.endedAt)}
+        </span>
+        <span className="range-row__tags">
+          {project && <span className="tag tag--project">{project.name}</span>}
+          {category && (
+            <span className="tag tag--category">{category.name}</span>
+          )}
+          {!project && <span className="tag tag--muted">No project</span>}
         </span>
         <span className="range-row__duration">{formatDuration(seconds)}</span>
       </div>
       <p className="range-row__description">{range.description}</p>
-      <div className="range-row__tags">
-        {project && <span className="tag tag--project">{project.name}</span>}
-        {category && (
-          <span className="tag tag--category">{category.name}</span>
-        )}
-        {!project && <span className="tag tag--muted">No project</span>}
-      </div>
     </button>
   );
 }

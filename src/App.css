@@ -482,12 +482,16 @@ select.field {
 }
 
 .range-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   width: 100%;
   text-align: left;
   border: 1px solid var(--border-dim);
   background: var(--bg-elevated);
-  padding: 0.5rem 0.6rem;
+  padding: 0.35rem 0.5rem;
   cursor: pointer;
+  min-width: 0;
 }
 
 .range-row:hover {
@@ -496,24 +500,42 @@ select.field {
 
 .range-row__time {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
   color: var(--text-dim);
   font-size: 1rem;
+  min-width: 0;
 }
 
-.range-row__duration {
-  color: var(--accent);
-}
-
-.range-row__description {
-  margin: 0.25rem 0;
-  color: var(--text-bright);
+.range-row__interval {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .range-row__tags {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.3rem;
   flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+
+.range-row__duration {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.range-row__description {
+  margin: 0.2rem 0 0;
+  color: var(--text-bright);
+  font-size: 1rem;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .tag {
