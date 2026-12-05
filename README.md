@@ -31,7 +31,7 @@ After `yarn tauri build`:
 
 | Artifact | Path |
 |----------|------|
-| Portable exe | `src-tauri\target\release\tauri-app.exe` |
+| Portable exe | `src-tauri\target\release\cereus.exe` |
 | MSI installer | `src-tauri\target\release\bundle\msi\Cereus_0.1.0_x64_en-US.msi` |
 | NSIS installer | `src-tauri\target\release\bundle\nsis\Cereus_0.1.0_x64-setup.exe` |
 
