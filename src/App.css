@@ -34,6 +34,36 @@ body {
   color: var(--text);
   background: var(--bg);
   image-rendering: pixelated;
+  overflow: hidden;
+}
+
+.scroll-area {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-dim) #060b08;
+}
+
+.scroll-area::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.scroll-area::-webkit-scrollbar-track {
+  background: #060b08;
+  border-left: 1px solid var(--border-dim);
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+  background: var(--border-dim);
+  border: 2px solid #060b08;
+}
+
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  background: var(--border);
+}
+
+.scroll-area::-webkit-scrollbar-corner {
+  background: #060b08;
 }
 
 button,
@@ -58,12 +88,24 @@ textarea {
 }
 
 .app__content {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  overflow: auto;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .app__banner {
-  margin: 0.5rem 1rem;
+  flex-shrink: 0;
+  margin: 0.5rem 1rem 0;
+}
+
+.app__view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .left-panel {
@@ -249,18 +291,23 @@ select.field {
 .logbook {
   display: grid;
   grid-template-columns: 1fr minmax(220px, 280px);
-  min-height: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .logbook__main {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
+  height: 100%;
   padding: 1rem 1rem 1.25rem;
   border-right: 2px solid var(--border-dim);
 }
 
 .logbook__header {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -290,13 +337,17 @@ select.field {
 }
 
 .logbook__journal {
-  flex: 1;
-  min-height: 120px;
-  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
   border: 2px solid var(--border-dim);
   background: #08100c;
   padding: 0.5rem;
   margin-bottom: 0.75rem;
+}
+
+.logbook__main > .entry-form,
+.logbook__main > .muted {
+  flex-shrink: 0;
 }
 
 .range-list {
@@ -421,12 +472,27 @@ select.field {
 }
 
 .day-report {
-  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
   background: #070d0a;
 }
 
+.day-report__head {
+  flex-shrink: 0;
+  padding: 1rem 0.75rem 0.5rem;
+}
+
+.day-report__body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 0.75rem 1rem;
+}
+
 .day-report__title {
-  margin: 0 0 0.35rem;
+  margin: 0;
   font-family: var(--font-title);
   font-size: 10px;
 }
@@ -479,8 +545,17 @@ select.field {
 }
 
 .settings {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
   max-width: 720px;
-  padding: 1rem 1.25rem 2rem;
+  width: 100%;
+}
+
+.settings__header {
+  flex-shrink: 0;
+  padding: 1rem 1.25rem 0.75rem;
 }
 
 .settings__header h1 {
@@ -489,11 +564,18 @@ select.field {
   font-size: 14px;
 }
 
+.settings__scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 1.25rem 2rem;
+}
+
 .settings__section {
   margin-top: 1.25rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border-dim);
 }
+
 
 .settings__section h2 {
   margin: 0 0 0.6rem;

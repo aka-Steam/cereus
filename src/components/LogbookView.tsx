@@ -84,7 +84,7 @@ export function LogbookView({ selectedDayKey }: Props) {
           </div>
         </header>
 
-        <div className="logbook__journal">
+        <div className="logbook__journal scroll-area">
           {dayRanges.length === 0 ? (
             <p className="empty-state">
               No entries for this day yet. Add what you worked on below.

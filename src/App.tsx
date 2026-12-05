@@ -46,10 +46,12 @@ function AppShell() {
             {error}
           </p>
         )}
-        {view === "logbook" && <LogbookView selectedDayKey={selectedDayKey} />}
-        {view === "settings" && (
-          <SettingsView onBack={() => setView("logbook")} />
-        )}
+        <div className="app__view">
+          {view === "logbook" && <LogbookView selectedDayKey={selectedDayKey} />}
+          {view === "settings" && (
+            <SettingsView onBack={() => setView("logbook")} />
+          )}
+        </div>
       </main>
     </div>
   );

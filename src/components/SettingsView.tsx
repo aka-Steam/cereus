@@ -96,13 +96,14 @@ export function SettingsView({ onBack }: SettingsViewProps) {
         <p className="muted">Projects, categories, and defaults.</p>
       </header>
 
-      {error && (
-        <p className="form-error" role="alert">
-          {error}
-        </p>
-      )}
+      <div className="settings__scroll scroll-area">
+        {error && (
+          <p className="form-error" role="alert">
+            {error}
+          </p>
+        )}
 
-      <section className="settings__section">
+        <section className="settings__section">
         <h2>Defaults</h2>
         <label>
           Default project (log form)
@@ -354,6 +355,7 @@ export function SettingsView({ onBack }: SettingsViewProps) {
           </button>
         </form>
       </section>
+      </div>
     </div>
   );
 }
