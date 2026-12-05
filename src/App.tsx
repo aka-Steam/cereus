@@ -1,84 +1,65 @@
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import "./App.css";
-import { getDatabase } from "./db";
+import { LeftPanel } from "./components/LeftPanel";
+import { LogbookView } from "./components/LogbookView";
+import { SettingsView } from "./components/SettingsView";
+import { AppDataProvider, useAppData } from "./context/AppDataContext";
+import { localDayKey } from "./lib/time";
+import type { ViewId } from "./types";
 
-type SmokeRow = {
-  id: number;
-  message: string;
-  created_at: string;
-};
+function AppShell() {
+  const { loading, error } = useAppData();
+  const [view, setView] = useState<ViewId>("logbook");
+  const [selectedDayKey, setSelectedDayKey] = useState(() => localDayKey());
+  const [anchorDayKey, setAnchorDayKey] = useState(() => localDayKey());
 
-function App() {
-  const [message, setMessage] = useState("");
-  const [rows, setRows] = useState<SmokeRow[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  function returnToToday() {
+    const today = localDayKey();
+    setSelectedDayKey(today);
+    setAnchorDayKey(today);
+  }
 
-  const refresh = useCallback(async () => {
-    try {
-      setError(null);
-      const db = await getDatabase();
-      const result = await db.select<SmokeRow[]>(
-        "SELECT id, message, created_at FROM dev_smoke_test ORDER BY id DESC LIMIT 10",
-      );
-      setRows(result);
-    } catch (e) {
-      setError(String(e));
-    }
-  }, []);
-
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
-
-  async function save(e: React.FormEvent) {
-    e.preventDefault();
-    const text = message.trim();
-    if (!text) return;
-    try {
-      setError(null);
-      const db = await getDatabase();
-      await db.execute("INSERT INTO dev_smoke_test (message) VALUES ($1)", [
-        text,
-      ]);
-      setMessage("");
-      await refresh();
-    } catch (err) {
-      setError(String(err));
-    }
+  if (loading) {
+    return <div className="app app--loading">Loading…</div>;
   }
 
   return (
-    <main className="container">
-      <h1>Cereus — dev OK</h1>
+    <div className="app">
+      <LeftPanel
+        view={view}
+        selectedDayKey={selectedDayKey}
+        anchorDayKey={anchorDayKey}
+        onSelectDay={setSelectedDayKey}
+        onAnchorChange={setAnchorDayKey}
+        onReturnToToday={returnToToday}
+        onOpenSettings={() =>
+          setView((v) => (v === "settings" ? "logbook" : "settings"))
+        }
+        onReportsStub={() =>
+          window.alert("Weekly and monthly reports are planned for a future release.")
+        }
+      />
 
-      <section>
-        <h2>SQLite smoke test (step 7)</h2>
-        <p>
-          Temporary table <code>dev_smoke_test</code>. After verification we
-          can delete this demo or fold it into the real schema.
-        </p>
+      <main className="app__content">
+        {error && (
+          <p className="form-error app__banner" role="alert">
+            {error}
+          </p>
+        )}
+        {view === "logbook" && <LogbookView selectedDayKey={selectedDayKey} />}
+        {view === "settings" && (
+          <SettingsView onBack={() => setView("logbook")} />
+        )}
+      </main>
+    </div>
+  );
+}
 
-        <form className="row" onSubmit={save}>
-          <input
-            value={message}
-            onChange={(e) => setMessage(e.currentTarget.value)}
-            placeholder="Note to save in SQLite..."
-          />
-          <button type="submit">Save</button>
-        </form>
-
-        {error && <p role="alert">{error}</p>}
-
-        <ul>
-          {rows.map((row) => (
-            <li key={row.id}>
-              #{row.id} — {row.message} <small>({row.created_at})</small>
-            </li>
-          ))}
-        </ul>
-        {rows.length === 0 && !error && <p>No rows yet.</p>}
-      </section>
-    </main>
+function App() {
+  return (
+    <AppDataProvider>
+      <AppShell />
+    </AppDataProvider>
   );
 }
 

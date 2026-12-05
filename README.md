@@ -62,7 +62,13 @@ Product name in installers: **Cereus** (`tauri.conf.json` → `productName`).
 1. Add `src-tauri/migrations/00N_description.sql`.
 2. Register a new `Migration { version: N, … }` in `src-tauri/src/lib.rs` via `.add_migrations(DB_URL, migrations)` (increment `version`, unique per migration).
 3. Restart `yarn tauri dev` (Rust changed). Migrations run on `Database.load(...)`.
-4. Stage 1 uses temporary table `dev_smoke_test` in migration `001`; remove before implementing the real schema from `docs/spec.md`.
+4. Schema tables: `categories`, `projects`, `project_categories`, `ranges`, `app_settings` — see `docs/spec.md`.
+
+Migrations are versioned: do not edit SQL for a version that already shipped; add `00N_new.sql` with the next version instead.
+
+**Reset local DB:** close the app, delete `cereus.db` under `%APPDATA%\com.cereus.app\` (Windows), then run `yarn tauri dev` again. Migration `001_initial.sql` runs on a fresh file.
+
+If you see *“migration N was previously applied but has been modified”*, delete `cereus.db` as above (old migration history no longer matches the repo).
 
 ## IDE (optional)
 
