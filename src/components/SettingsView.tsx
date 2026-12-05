@@ -88,14 +88,17 @@ export function SettingsView({ onBack }: SettingsViewProps) {
   return (
     <div className="settings">
       <header className="settings__header">
-        <button type="button" className="btn btn--ghost btn--small" onClick={onBack}>
-          ← Logbook
-        </button>
-        <h1>Settings</h1>
-        <p className="muted">Projects, categories, and defaults.</p>
+        <div className="settings__inner">
+          <button type="button" className="btn btn--ghost btn--small" onClick={onBack}>
+            ← Logbook
+          </button>
+          <h1>Settings</h1>
+          <p className="muted">Projects, categories, and defaults.</p>
+        </div>
       </header>
 
       <div className="settings__scroll scroll-area">
+        <div className="settings__inner">
         {error && (
           <p className="form-error" role="alert">
             {error}
@@ -354,6 +357,7 @@ export function SettingsView({ onBack }: SettingsViewProps) {
           </button>
         </form>
       </section>
+        </div>
       </div>
     </div>
   );

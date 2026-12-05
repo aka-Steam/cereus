@@ -614,13 +614,18 @@ select.field {
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  max-width: 720px;
   width: 100%;
+}
+
+.settings__inner {
+  max-width: 720px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 .settings__header {
   flex-shrink: 0;
-  padding: 1rem 1.25rem 0.75rem;
+  padding: 1rem 0 0.75rem;
 }
 
 .settings__header h1 {
@@ -632,7 +637,10 @@ select.field {
 .settings__scroll {
   flex: 1;
   min-height: 0;
-  padding: 0 1.25rem 2rem;
+}
+
+.settings__scroll .settings__inner {
+  padding-bottom: 2rem;
 }
 
 .settings__section {
